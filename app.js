@@ -48,7 +48,7 @@ class Bd {
   }
 
   // Método para salvar uma despesa no localStorage. Usa uma arrow function.
-  gravar = d => {
+  gravar = (d) => {
     // Obtém o próximo ID que será usado para esta nova despesa.
     let id = this.getProximoId();
     // Salva o objeto de despesa (d) no localStorage. A chave é o ID e o valor é o objeto convertido para uma string JSON.
@@ -151,6 +151,40 @@ const cadastrarDespesa = () => {
   let tipo = document.querySelector("select#tipo");
   let descricao = document.querySelector("input#descricao");
   let valor = document.querySelector("input#valor");
+  let diaNum = Number(dia.value);
+
+  if (diaNum < 0 || diaNum > 31) {
+    let titulo = document.querySelector("h1#modalTitulo");
+    let button = document.querySelector("button#buttonModal");
+    let descricaoModal = document.querySelector("div.modal-body");
+
+    titulo.innerHTML = "Erro no dia";
+    descricaoModal.innerHTML = "O dia deve estar entre 1 e 31.";
+    button.innerHTML = "Corrigir";
+    titulo.classList.add("text-danger");
+    button.classList.add("btn-danger");
+
+    $("#modalResgistraDespesa").modal("show");
+    return;
+  }
+
+  // Verificação especial para Fevereiro
+  if (mes.value == "2") {
+    if (diaNum < 1 || diaNum > 28) {
+      let titulo = document.querySelector("h1#modalTitulo");
+      let button = document.querySelector("button#buttonModal");
+      let descricaoModal = document.querySelector("div.modal-body");
+
+      titulo.innerHTML = "Erro no dia";
+      descricaoModal.innerHTML = "Fevereiro só pode ter dias entre 1 e 28.";
+      button.innerHTML = "Corrigir";
+      titulo.classList.add("text-danger");
+      button.classList.add("btn-danger");
+
+      $("#modalResgistraDespesa").modal("show");
+      return;
+    }
+  }
 
   // Cria uma nova instância da classe Despesa com os valores obtidos dos campos do formulário.
   let despesa = new Despesa(
@@ -270,10 +304,27 @@ const carregaListaDespesas = (despesas = [], filtro = false) => {
     btn.onclick = function () {
       // Extrai o número do ID a partir do ID do botão (ex: 'id_despesa_7' -> '7').
       let id = this.id.replace("id_despesa_", "");
-      // Chama o método 'remover' da instância 'bd' para apagar a despesa do localStorage.
-      bd.remover(id);
-      // Recarrega a página para atualizar a lista de despesas exibida.
-      window.location.reload();
+      let titulo = document.querySelector("h1#modalTitulo2");
+      let button = document.querySelector("button#buttonModal2");
+      let descricaoModal = document.querySelector("div.modal-body2");
+      let buttonV = document.querySelector("button#buttonModal3");
+
+      titulo.innerHTML = "Confirmar Remoção";
+      titulo.classList.add("text-primary");
+      descricaoModal.innerHTML = "Tem certeza que deseja remover esta despesa?";
+      descricaoModal.style.margin = "10px";
+      button.innerHTML = "Confirmar";
+      button.classList.add("btn", "btn-primary");
+
+      buttonV.innerHTML = "Voltar";
+      buttonV.classList.add("btn", "btn-primary");
+
+      button.onclick = function () {
+        bd.remover(id);
+        window.location.reload();
+      };
+
+      $("#modalRemoveDespesa").modal("show");
     };
     // Adiciona o botão de exclusão à última célula (célula 4) da linha.
     linha.insertCell(4).append(btn);
@@ -304,3 +355,18 @@ const pesquisarDespesa = () => {
   // Chama a função 'carregaListaDespesas', passando o array de despesas filtradas e o indicador 'true'.
   carregaListaDespesas(despesas, true);
 };
+
+
+//Codigo para formatação para real
+let input$ = document.querySelector("input#valor");
+
+input$.addEventListener("input", () => {
+  let v = input$.value.replace(/\D/g, "");
+
+  v = (v / 100).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
+  input$.value = v;
+});
