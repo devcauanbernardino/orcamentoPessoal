@@ -153,6 +153,23 @@ const cadastrarDespesa = () => {
   let valor = document.querySelector("input#valor");
   let diaNum = Number(dia.value);
 
+  if (dia.value.includes(".")) {
+    let titulo = document.querySelector("h1#modalTitulo");
+    let button = document.querySelector("button#buttonModal");
+    let descricaoModal = document.querySelector("div.modal-body");
+
+    titulo.innerHTML = "Erro no dia";
+    descricaoModal.innerHTML = "O dia não pode conter número decimal.";
+    button.innerHTML = "Corrigir";
+    titulo.classList.add("text-danger");
+    button.classList.add("btn-danger");
+
+    $("#modalResgistraDespesa").modal("show");
+
+    dia.value = dia.value.replace(/\./g, "");
+    return;
+  }
+
   if (diaNum < 0 || diaNum > 31) {
     let titulo = document.querySelector("h1#modalTitulo");
     let button = document.querySelector("button#buttonModal");
@@ -355,7 +372,6 @@ const pesquisarDespesa = () => {
   // Chama a função 'carregaListaDespesas', passando o array de despesas filtradas e o indicador 'true'.
   carregaListaDespesas(despesas, true);
 };
-
 
 //Codigo para formatação para real
 let input$ = document.querySelector("input#valor");
