@@ -386,3 +386,7 @@ input$.addEventListener("input", () => {
 
   input$.value = v;
 });
+
+function link() {
+  window.location.href = "cadastro.html";
+}
