@@ -356,7 +356,6 @@ const pesquisarDespesa = () => {
   carregaListaDespesas(despesas, true);
 };
 
-
 //Codigo para formatação para real
 let input$ = document.querySelector("input#valor");
 
@@ -370,3 +369,7 @@ input$.addEventListener("input", () => {
 
   input$.value = v;
 });
+
+function link() {
+  window.location.href = "cadastro.html";
+}

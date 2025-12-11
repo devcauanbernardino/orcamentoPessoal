@@ -1,0 +1,54 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: rgb(246, 246, 246);
+}
+
+.container-fluid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  height: 100vh;
+  background-color: rgb(246, 246, 246);
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  background-color: #0d6efd;
+}
+
+.img {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.container-fluid h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  color: white;
+}
+
+form {
+  width: 350px;
+  padding: 20px;
+  color: white;
+  border-radius: 12px;
+}
+
+#emailHelp {
+  color: white;
+}
+
+.nav-link {
+  color: white;
+}
