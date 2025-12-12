@@ -341,7 +341,7 @@ const carregaListaDespesas = (despesas = [], filtro = false) => {
         window.location.reload();
       };
 
-      $("#modalLoginDespesa").modal("show");
+      $("#modalRemoveDespesa").modal("show");
     };
     // Adiciona o botão de exclusão à última célula (célula 4) da linha.
     linha.insertCell(4).append(btn);
